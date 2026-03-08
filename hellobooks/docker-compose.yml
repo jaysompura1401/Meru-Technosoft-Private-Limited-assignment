@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  hellobooks:
+    build: .
+    container_name: hellobooks-assistant
+    ports:
+      - "8501:8501"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    volumes:
+      # Persist the vector store between runs
+      - ./vector_store:/app/vector_store
+    restart: unless-stopped
